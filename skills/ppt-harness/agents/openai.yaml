@@ -1,0 +1,4 @@
+interface:
+  display_name: "PPT Harness"
+  short_description: "用自己的材料组织演讲、排演转场、制作幻灯片，核对改稿边界和媒体"
+  default_prompt: "用 $ppt-harness 处理这次演示。以我的材料和指定版本为准，按需排演，再完成本次要求的制作或修改，并检查交付结果。"

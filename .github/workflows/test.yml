@@ -1,0 +1,33 @@
+name: Verify skill
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-22.04, python: '3.9' }
+          - { os: ubuntu-latest, python: '3.13' }
+          - { os: windows-latest, python: '3.12' }
+          - { os: macos-latest, python: '3.12' }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run tests with the standard library
+        run: python -ISB -X utf8 -m unittest discover -s tests -v
+      - name: Check that the skill installs and packages in isolation
+        run: |
+          python -ISB -X utf8 tools/skill.py install --skills-dir local-check
+          python -ISB -X utf8 local-check/ppt-harness/scripts/check.py --help
+          python -ISB -X utf8 tools/skill.py pack
