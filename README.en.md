@@ -6,6 +6,10 @@
 
 PPT Harness is a Codex skill for planning, rehearsing, producing and checking PowerPoint decks. Start with a brief, a draft or one specific edit. The skill follows the language of the speaker. The detailed reference guides and the checker's human-readable diagnostics are in Chinese.
 
+![PPT Harness shows a question, reveals the answer, keeps private speaker cues separate and reorders the full section.](docs/排演与换序.gif)
+
+The recording shows the bundled script running the [four-page rehearsal example](skills/ppt-harness/references/白板排演.md).
+
 ## Try it
 
 > Use $ppt-harness to plan a six-minute talk from these field notes. Pair each problem with its response. Rehearse just the opening and stop before production.
